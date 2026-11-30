@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dyvrv5tg3bye8"]
 
+[ext_resource type="Script" uid="uid://b7vwc7eqmkcik" path="res://rooms/test_spawn_room.gd" id="1_f61p8"]
 [ext_resource type="PackedScene" uid="uid://b7wjyw5dktcyk" path="res://scenes/Player.tscn" id="1_rrvei"]
 [ext_resource type="PackedScene" uid="uid://dox126tk5ofo6" path="res://scenes/Dummy.tscn" id="2_2t6uq"]
 
@@ -10,6 +11,7 @@ distance = -330.0
 size = Vector2(145, 20)
 
 [node name="TestroomPc" type="Node2D" unique_id=1034884043]
+script = ExtResource("1_f61p8")
 
 [node name="Node2D" parent="." unique_id=1054769552 instance=ExtResource("1_rrvei")]
 position = Vector2(133, 261)
