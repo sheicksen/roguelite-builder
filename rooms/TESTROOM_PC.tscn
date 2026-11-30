@@ -1,7 +1,35 @@
 [gd_scene format=3 uid="uid://dyvrv5tg3bye8"]
 
+[ext_resource type="Script" uid="uid://cor1ejjyu3iky" path="res://rooms/audio_manger.gd" id="1_f61p8"]
 [ext_resource type="PackedScene" uid="uid://b7wjyw5dktcyk" path="res://scenes/Player.tscn" id="1_rrvei"]
 [ext_resource type="PackedScene" uid="uid://dox126tk5ofo6" path="res://scenes/Dummy.tscn" id="2_2t6uq"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_oeokk"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_3j16k"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_g4v7s"]
+clip_count = 2
+clip_0/name = &"NormalRoom"
+clip_0/stream = SubResource("AudioStreamPlaylist_oeokk")
+clip_0/auto_advance = 0
+clip_1/name = &"BossRoom"
+clip_1/stream = SubResource("AudioStreamPlaylist_3j16k")
+clip_1/auto_advance = 0
+_transitions = {
+Vector2i(0, 1): {
+"fade_beats": 1.0,
+"fade_mode": 3,
+"from_time": 0,
+"to_time": 1
+},
+Vector2i(1, 0): {
+"fade_beats": 1.0,
+"fade_mode": 4,
+"from_time": 1,
+"to_time": 0
+}
+}
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8fbn1"]
 distance = -330.0
@@ -11,14 +39,23 @@ size = Vector2(145, 20)
 
 [node name="TestroomPc" type="Node2D" unique_id=1034884043]
 
+[node name="AudioManger" type="Node" parent="." unique_id=1856759791]
+script = ExtResource("1_f61p8")
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="AudioManger" unique_id=233642882]
+stream = SubResource("AudioStreamInteractive_g4v7s")
+volume_db = -20.0
+autoplay = true
+bus = &"Music"
+
 [node name="Node2D" parent="." unique_id=1054769552 instance=ExtResource("1_rrvei")]
 position = Vector2(133, 261)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=527295866]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=515061019]
-position = Vector2(6, 213)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D" unique_id=515061019]
+position = Vector2(-127, -48)
 shape = SubResource("WorldBoundaryShape2D_8fbn1")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=527295866]
 
 [node name="Platform_01" type="StaticBody2D" parent="." unique_id=1851136027]
 
