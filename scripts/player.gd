@@ -7,6 +7,7 @@ const AIR_FRICTION = 150.0
 const JUMP_LENIENCY = 0.2
 
 # Player specific stats
+var inventory: Inventory
 var stats: EntityStats # Passed into hurtbox
 var health_recovery: float = 0
 var max_stamina: int = 100
@@ -71,6 +72,8 @@ func _init(
 	var third_ability = Ability.new("Sword", SwordConfig.new())
 	add_child(third_ability)
 	abilities.append(third_ability)
+	
+	inventory = Inventory.new(self)
 
 		# Allow all player melee abilities to damage destructible terrain.
 	for ability in abilities:
