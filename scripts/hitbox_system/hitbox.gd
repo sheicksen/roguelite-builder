@@ -51,13 +51,19 @@ func _on_area_entered(target: Area2D) -> void:
 	if not target.has_method("receive_hit"):
 		return
 	
-	var hurtbox_owner = target.owner
+	# Track destructible tiles individually.
+	# Other hurtboxes continue using their entity parent.
+	var hurtbox_owner: Node = target.get_parent()
+
+	if target is TerrainHurtbox:
+		hurtbox_owner = target
 	if hit_log:
 		if hit_log.has_hit(hurtbox_owner):
 			return
+		hit_log.log_hit(hurtbox_owner)
+	target.receive_hit(attack_effects)
 	if emit_signal:
 		hit_made.emit(owner, target)
-	target.receive_hit(attack_effects)
 
 
 	
