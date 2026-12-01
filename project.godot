@@ -78,6 +78,14 @@ crouch={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Solid Terrain"
+2d_physics/layer_2="Platforms"
+2d_physics/layer_3="Reserved"
+2d_physics/layer_4="Enemy Body"
+2d_physics/layer_5="Player Body"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

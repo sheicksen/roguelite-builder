@@ -34,7 +34,7 @@ tile_map_data = PackedByteArray("AAAbAP7/BAAAAAAAAAAbAP3/BAAAAAAAAAAbAPz/BAAAAAA
 position = Vector2(-9, 326)
 
 [node name="Chaser" parent="." unique_id=1081551853 instance=ExtResource("3_4cexc")]
-position = Vector2(767, 136)
+position = Vector2(773, 216)
 detection_range = 400.0
 enable_patrol = true
 equipped_ability = SubResource("Resource_ljsle")

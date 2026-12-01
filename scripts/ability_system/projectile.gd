@@ -18,6 +18,7 @@ func _init(_config:ProjectileData, _hitbox:Hitbox, _direction:int  = 1) -> void:
 	add_child(sprite)
 	y_velocity = _config.y_velocity
 	hitbox = _hitbox
+	hitbox.attack_direction = _direction
 	hitbox.emit_signal = true
 	if not config.piercing:
 		hitbox.hit_made.connect(_destroy)

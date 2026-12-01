@@ -18,6 +18,7 @@ func _init(_config:AbilityData, _hitbox:Hitbox, _direction:int  = 1) -> void:
 	add_child(sprite)
 	sprite.z_index = 4
 	hitbox = _hitbox
+	hitbox.attack_direction = _direction
 	hitbox.emit_signal = true
 	if not config.piercing:
 		hitbox.hit_made.connect(_destroy)
