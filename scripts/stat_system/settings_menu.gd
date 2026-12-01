@@ -4,9 +4,9 @@ var opened_from_pause: bool = false
 var remapping_action: String = ""
 var active_button: Button = null
 
-@onready var action_list_container: VBoxContainer = $Control/CenterContainer/VBoxContainer/ScrollContainer/ActionListContainer
-@onready var reset_button: Button = $Control/CenterContainer/VBoxContainer/ScrollContainer/ButtonRow/ResetButton
-@onready var back_button: Button = $Control/CenterContainer/VBoxContainer/ScrollContainer/ButtonRow/BackButton
+@onready var action_list_container: VBoxContainer = $Background/CenterContainer/VBoxContainer/ScrollContainer/ActionListContainer
+@onready var reset_button: Button = $Background/CenterContainer/VBoxContainer/ButtonRow/ResetButton
+@onready var back_button: Button = $Background/CenterContainer/VBoxContainer/ButtonRow/BackButton
 
 const CONFIG_PATH = "user://keybinds.cfg"
 
@@ -110,7 +110,6 @@ func _on_reset_button_pressed() -> void:
 
 func _on_back_button_pressed() -> void:
 	if opened_from_pause:
-		
 		queue_free()
 	else:
 		var error = get_tree().change_scene_to_file("res://main_menu.tscn")

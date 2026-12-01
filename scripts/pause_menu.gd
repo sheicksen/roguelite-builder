@@ -33,7 +33,6 @@ func _on_resume_button_pressed() -> void:
 func _on_settings_button_pressed() -> void:
 	pause_ui_container.visible = false
 	var settings_scene = preload("res://settings.tscn").instantiate()
-	settings_scene.opened_from_pause = true
 	get_tree().current_scene.add_child(settings_scene)
 	await settings_scene.tree_exited
 	pause_ui_container.visible = true

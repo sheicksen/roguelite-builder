@@ -10,59 +10,53 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_x2hje")
+metadata/_edit_use_anchors_ = true
 
-[node name="Control" type="Control" parent="." unique_id=127125395]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Background" type="ColorRect" parent="Control" unique_id=1505068558]
+[node name="Background" type="ColorRect" parent="." unique_id=1505068558]
 layout_mode = 0
 offset_right = 1186.0
 offset_bottom = 655.0
 color = Color(0.5359625, 0.33037925, 0.8352878, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=558685932]
-layout_mode = 0
-offset_right = 1193.0
-offset_bottom = 656.0
+[node name="CenterContainer" type="CenterContainer" parent="Background" unique_id=558685932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -2.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=652901191]
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/CenterContainer" unique_id=652901191]
 custom_minimum_size = Vector2(1100, 650)
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=575605273]
+[node name="TitleLabel" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=575605273]
 layout_mode = 2
 text = "Settings
 "
 
-[node name="ScrollContainer" type="VScrollBar" parent="Control/CenterContainer/VBoxContainer" unique_id=1997157995]
+[node name="ScrollContainer" type="VScrollBar" parent="Background/CenterContainer/VBoxContainer" unique_id=1997157995]
 custom_minimum_size = Vector2(20, 500)
 layout_mode = 2
 
-[node name="ActionListContainer" type="VBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer" unique_id=776639232]
+[node name="ActionListContainer" type="VBoxContainer" parent="Background/CenterContainer/VBoxContainer/ScrollContainer" unique_id=776639232]
 layout_mode = 0
 offset_left = 18.0
 offset_top = 26.0
 offset_right = 1090.0
 offset_bottom = 488.0
 
-[node name="ButtonRow" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer" unique_id=1389584015]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 513.0
-offset_right = 1147.0
-offset_bottom = 581.0
+[node name="ButtonRow" type="HBoxContainer" parent="Background/CenterContainer/VBoxContainer" unique_id=1389584015]
+layout_mode = 2
 
-[node name="BackButton" type="Button" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/ButtonRow" unique_id=1918729046]
+[node name="BackButton" type="Button" parent="Background/CenterContainer/VBoxContainer/ButtonRow" unique_id=1918729046]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Back"
 
-[node name="ResetButton" type="Button" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/ButtonRow" unique_id=1129009870]
+[node name="ResetButton" type="Button" parent="Background/CenterContainer/VBoxContainer/ButtonRow" unique_id=1129009870]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 offset_transform_position_ratio = Vector2(5, 0)
